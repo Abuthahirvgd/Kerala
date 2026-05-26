@@ -67,7 +67,7 @@ export default function CMHighlight() {
                 </div>
                 <div>
                   <span className="font-semibold text-white">Party: </span>
-                  CPI(M)
+                  INC
                 </div>
               </div>
             </div>
@@ -112,7 +112,7 @@ export default function CMHighlight() {
                 </div>
                 <div>
                   <span className="font-semibold text-[#002147]">Party: </span>
-                  CPI(M)
+                  INC
                 </div>
               </div>
             </div>
