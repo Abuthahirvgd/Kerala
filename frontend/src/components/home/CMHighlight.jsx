@@ -1,9 +1,10 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { governmentInfo } from "../../data/mockData";
+import { useLanguage } from "../../context/LanguageContext";
 import { Quote, UserCheck, MessageSquare, Compass } from "lucide-react";
 
 export default function CMHighlight() {
+  const { governmentInfo, t } = useLanguage();
   const { chiefMinister, speaker } = governmentInfo;
 
   return (
@@ -17,10 +18,10 @@ export default function CMHighlight() {
         {/* Section title */}
         <div className="text-center mb-16">
           <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-            Leadership
+            {t("Leadership")}
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#002147] tracking-tight">
-            Leaders of Niyamasabha
+            {t("Leaders of Niyamasabha")}
           </h2>
           <div className="h-1 bg-[#C8A951] w-24 mx-auto mt-4 rounded-full" />
         </div>
@@ -39,7 +40,7 @@ export default function CMHighlight() {
                 className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-500"
               />
               <div className="absolute top-4 left-4 bg-[#C8A951] text-[#002147] px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase">
-                Chief Minister
+                {t("Chief Minister")}
               </div>
             </div>
             
@@ -62,12 +63,12 @@ export default function CMHighlight() {
 
               <div className="mt-8 pt-6 border-t border-white/10 text-xs text-slate-300 space-y-1">
                 <div>
-                  <span className="font-semibold text-white">Constituency: </span>
+                  <span className="font-semibold text-white">{t("Constituency:")} </span>
                   {chiefMinister.constituency}
                 </div>
                 <div>
-                  <span className="font-semibold text-white">Party: </span>
-                  INC
+                  <span className="font-semibold text-white">{t("Party:")} </span>
+                  {t(chiefMinister.party)}
                 </div>
               </div>
             </div>
@@ -84,7 +85,7 @@ export default function CMHighlight() {
                 className="w-full h-full object-cover grayscale-[15%] hover:grayscale-0 transition-all duration-500"
               />
               <div className="absolute top-4 left-4 bg-[#002147] text-white px-3 py-1 rounded-full text-[10px] font-extrabold tracking-widest uppercase">
-                Assembly Speaker
+                {t("Assembly Speaker")}
               </div>
             </div>
 
@@ -107,12 +108,12 @@ export default function CMHighlight() {
 
               <div className="mt-8 pt-6 border-t border-slate-200 text-xs text-slate-500 space-y-1">
                 <div>
-                  <span className="font-semibold text-[#002147]">Constituency: </span>
+                  <span className="font-semibold text-[#002147]">{t("Constituency:")} </span>
                   {speaker.constituency}
                 </div>
                 <div>
-                  <span className="font-semibold text-[#002147]">Party: </span>
-                  INC
+                  <span className="font-semibold text-[#002147]">{t("Party:")} </span>
+                  {t(speaker.party)}
                 </div>
               </div>
             </div>

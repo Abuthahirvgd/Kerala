@@ -1,27 +1,35 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { User, Phone, Mail, Award, Landmark } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function MLACard({ mla }) {
+  const { t } = useLanguage();
+
   // Color palette for party badges
   const getPartyColor = (party) => {
     switch (party) {
       case "CPI(M)":
+      case "സി.പി.ഐ (എം)":
         return "bg-red-500/10 text-red-600 border-red-500/20";
       case "CPI":
+      case "സി.പി.ഐ":
         return "bg-red-600/10 text-red-700 border-red-600/20";
       case "INC":
+      case "ഐ.എൻ.സി":
         return "bg-blue-500/10 text-blue-600 border-blue-500/20";
       case "IUML":
+      case "ഐ.യു.എം.എൽ":
         return "bg-green-600/10 text-green-700 border-green-600/20";
       case "KC(M)":
+      case "കേരള കോൺഗ്രസ് (എം)":
         return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
       default:
         return "bg-slate-500/10 text-slate-600 border-slate-500/20";
     }
   };
 
-  const hasSpecialRole = mla.role && mla.role !== "Member";
+  const hasSpecialRole = mla.role && mla.role !== "Member" && mla.role !== "അംഗം";
 
   return (
     <motion.div
@@ -59,14 +67,14 @@ export default function MLACard({ mla }) {
             </h3>
             <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
               <Landmark className="h-3.5 w-3.5 text-slate-400" />
-              <span>{mla.constituency} Constituency</span>
+              <span>{mla.constituency} {t("Constituency")}</span>
             </p>
           </div>
         </div>
 
         <div className="text-xs text-slate-500 font-light space-y-1 my-3 bg-slate-50/50 p-3 rounded-lg">
           <div className="flex justify-between">
-            <span className="font-medium text-slate-400">District:</span>
+            <span className="font-medium text-slate-400">{t("District")}:</span>
             <span className="font-semibold text-slate-700">{mla.district}</span>
           </div>
         </div>
@@ -85,10 +93,10 @@ export default function MLACard({ mla }) {
         <a
           href={`mailto:${mla.email}`}
           className="flex items-center gap-1 hover:text-[#C8A951] transition-colors font-medium text-[#002147]"
-          title={`Email ${mla.name}`}
+          title={`${t("Email")} ${mla.name}`}
         >
           <Mail className="h-3 w-3 text-[#C8A951]" />
-          <span>Email Member</span>
+          <span>{t("Email Member")}</span>
         </a>
       </div>
     </motion.div>

@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { departments } from "../data/mockData";
+import { useLanguage } from "../context/LanguageContext";
 import DepartmentCard from "../components/cards/DepartmentCard";
 import { Search, Briefcase, RefreshCw } from "lucide-react";
 
 export default function Departments() {
+  const { departments, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
 
   const pageVariants = {
@@ -38,13 +39,13 @@ export default function Departments() {
           
           <div className="relative z-10 max-w-2xl">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-              Administrative Sectors
+              {t("Administrative Sectors")}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight uppercase mb-4">
-              Government Departments
+              {t("Government Departments")}
             </h1>
             <p className="text-sm md:text-base text-slate-300 font-light leading-relaxed">
-              Overview of the administrative departments of the State of Kerala. Discover portfolios, responsibilities, official links, and contact emails for each sector.
+              {t("Overview of the administrative departments of the State of Kerala. Discover portfolios, responsibilities, official links, and contact emails for each sector.")}
             </p>
           </div>
         </div>
@@ -56,7 +57,7 @@ export default function Departments() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
             <input
               type="text"
-              placeholder="Search departments or ministers..."
+              placeholder={t("Search departments or ministers...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#C8A951] focus:bg-white transition-all text-slate-800"
@@ -64,7 +65,7 @@ export default function Departments() {
           </div>
 
           <div className="text-xs font-medium text-slate-500 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-150">
-            Total Sectors: <span className="font-bold text-[#002147]">{filteredDepts.length}</span>
+            {t("Total Sectors")}: <span className="font-bold text-[#002147]">{filteredDepts.length}</span>
           </div>
         </div>
 
@@ -86,9 +87,9 @@ export default function Departments() {
         ) : (
           <div className="text-center py-20 bg-white border border-slate-100 rounded-3xl p-8">
             <Briefcase className="h-12 w-12 text-[#C8A951] mx-auto mb-4" />
-            <h3 className="font-display text-lg font-bold text-[#002147]">No Sectors Found</h3>
+            <h3 className="font-display text-lg font-bold text-[#002147]">{t("No Sectors Found")}</h3>
             <p className="text-sm text-slate-400 font-light mt-1">
-              Adjust search filters to explore state sectors.
+              {t("Adjust search filters to explore state sectors.")}
             </p>
           </div>
         )}

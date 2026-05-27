@@ -2,8 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Play, ChevronDown, CheckCircle, Award } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -52,7 +55,7 @@ export default function HeroSection() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8A951]"></span>
             </span>
             <span className="text-[11px] text-[#C8A951] font-bold tracking-widest uppercase">
-              Official Legislative Portal
+              {t("Official Legislative Portal")}
             </span>
           </motion.div>
 
@@ -61,9 +64,9 @@ export default function HeroSection() {
             variants={itemVariants}
             className="font-display text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-tight uppercase leading-[1.05]"
           >
-            Kerala Legislative <br />
+            {t("Kerala Legislative")} <br />
             <span className="bg-gradient-to-r from-[#C8A951] via-[#ffd97d] to-[#C8A951] bg-clip-text text-transparent">
-              Assembly
+              {t("Assembly")}
             </span>
           </motion.h1>
 
@@ -72,7 +75,7 @@ export default function HeroSection() {
             variants={itemVariants}
             className="mt-6 text-base sm:text-lg md:text-xl text-slate-300 font-light leading-relaxed max-w-2xl mx-auto"
           >
-            Welcome to Niyamasabha. Shaping the future of Kerala through democratic dialogue, progressive legislation, and inclusive governance.
+            {t("Welcome to Niyamasabha. Shaping the future of Kerala through democratic dialogue, progressive legislation, and inclusive governance.")}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -84,7 +87,7 @@ export default function HeroSection() {
               to="/mlas"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-sm font-bold tracking-wider uppercase bg-[#C8A951] text-[#002147] hover:bg-[#e6c975] hover:scale-[1.03] transition-all shadow-lg shadow-[#C8A951]/10 border border-[#C8A951]/20 w-full sm:w-auto justify-center"
             >
-              <span>Explore Members</span>
+              <span>{t("Explore Members")}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
 
@@ -93,7 +96,7 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl text-sm font-bold tracking-wider uppercase bg-white/5 text-white hover:bg-white/10 hover:scale-[1.03] transition-all border border-white/10 backdrop-blur-md w-full sm:w-auto justify-center"
             >
               <Play className="h-4 w-4 text-[#C8A951] fill-[#C8A951]" />
-              <span>Watch Sessions</span>
+              <span>{t("Watch Sessions")}</span>
             </Link>
           </motion.div>
 
@@ -103,9 +106,9 @@ export default function HeroSection() {
             className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-3xl mx-auto"
           >
             {[
-              { text: "140 Elected Members", desc: "Representing 14 Districts" },
-              { text: "Progressive Bills", desc: "Citizen-centric Legislation" },
-              { text: "Transparent Process", desc: "Public Access & Live Debates" }
+              { text: t("140 Elected Members"), desc: t("Representing 14 Districts") },
+              { text: t("Progressive Bills"), desc: t("Citizen-centric Legislation") },
+              { text: t("Transparent Process"), desc: t("Public Access & Live Debates") }
             ].map((feature, idx) => (
               <div key={idx} className="p-4 bg-white/5 border border-white/10 rounded-xl backdrop-blur-md flex gap-3">
                 <CheckCircle className="h-5 w-5 text-[#C8A951] shrink-0 mt-0.5" />
@@ -121,7 +124,7 @@ export default function HeroSection() {
 
       {/* Scroll Down Anchor Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 opacity-60">
-        <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Scroll Down</span>
+        <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">{t("Scroll Down")}</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}

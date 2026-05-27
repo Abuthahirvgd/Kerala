@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { assemblySessions } from "../data/mockData";
+import { useLanguage } from "../context/LanguageContext";
 import { Calendar, Play, FileText, CheckCircle, Clock, Video, List, AlertTriangle } from "lucide-react";
 
 export default function Sessions() {
+  const { assemblySessions, t } = useLanguage();
   const [activeTab, setActiveTab] = useState("all");
 
   const pageVariants = {
@@ -13,8 +14,8 @@ export default function Sessions() {
   };
 
   const filteredSessions = assemblySessions.filter((sess) => {
-    if (activeTab === "concluded") return sess.status === "Concluded";
-    if (activeTab === "scheduled") return sess.status === "Scheduled";
+    if (activeTab === "concluded") return sess.status === "Concluded" || sess.status === "പൂർത്തിയായി";
+    if (activeTab === "scheduled") return sess.status === "Scheduled" || sess.status === "നിശ്ചയിച്ചിരിക്കുന്നു";
     return true;
   });
 
@@ -35,13 +36,13 @@ export default function Sessions() {
           
           <div className="relative z-10 max-w-2xl">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-              Legislation & Debates
+              {t("Legislation & Debates")}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight uppercase mb-4">
-              Assembly Sessions & Bills
+              {t("Assembly Sessions & Bills")}
             </h1>
             <p className="text-sm md:text-base text-slate-300 font-light leading-relaxed">
-              Track legislative calendar schedules, view bills introduced or passed during state assembly sessions, and watch high-definition broadcast archives of Niyamasabha.
+              {t("Track legislative calendar schedules, view bills introduced or passed during state assembly sessions, and watch high-definition broadcast archives of Niyamasabha.")}
             </p>
           </div>
         </div>
@@ -60,9 +61,9 @@ export default function Sessions() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
                 </span>
-                <span className="text-red-500">Live feed</span>
+                <span className="text-red-500">{t("Live feed")}</span>
                 <span className="text-slate-400">|</span>
-                <span className="text-slate-300">Offline</span>
+                <span className="text-slate-300">{t("Offline")}</span>
               </div>
 
               {/* Centered Controls */}
@@ -71,10 +72,10 @@ export default function Sessions() {
                   <Play className="h-8 w-8 text-[#C8A951] fill-[#C8A951] translate-x-0.5 group-hover:scale-110 transition-transform" />
                 </div>
                 <h3 className="font-display text-white text-lg font-bold tracking-wide mb-2 uppercase">
-                  Niyamasabha Webcast Player
+                  {t("Niyamasabha Webcast Player")}
                 </h3>
                 <p className="text-xs text-slate-400 font-light leading-relaxed">
-                  Next scheduled live broadcast: 11th Session commencement on Monday, June 15, 2026 at 9:00 AM. Tune in for live house proceedings.
+                  {t("Next scheduled live broadcast: 11th Session commencement on Monday, June 15, 2026 at 9:00 AM. Tune in for live house proceedings.")}
                 </p>
               </div>
 
@@ -82,9 +83,9 @@ export default function Sessions() {
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-6 flex justify-between items-center text-xs text-slate-400">
                 <div className="flex items-center gap-1">
                   <Video className="h-4 w-4 text-[#C8A951]" />
-                  <span>Standard Feed (Public Broadcast)</span>
+                  <span>{t("Standard Feed (Public Broadcast)")}</span>
                 </div>
-                <span>Resolution: 1080p</span>
+                <span>{t("Resolution: 1080p")}</span>
               </div>
             </div>
           </div>
@@ -94,7 +95,7 @@ export default function Sessions() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-8 border-b border-slate-200 pb-6">
           <h2 className="font-display text-2xl font-bold text-[#002147] uppercase tracking-wide flex items-center gap-2">
             <List className="h-5 w-5 text-[#C8A951]" />
-            <span>Legislative Sessions History</span>
+            <span>{t("Legislative Sessions History")}</span>
           </h2>
 
           <div className="flex gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
@@ -108,7 +109,7 @@ export default function Sessions() {
                     : "text-slate-500 hover:text-slate-800"
                 }`}
               >
-                {tab}
+                {t(tab)}
               </button>
             ))}
           </div>
@@ -126,7 +127,7 @@ export default function Sessions() {
                 <div className="flex items-center gap-2">
                   <span
                     className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase border tracking-wider ${
-                      sess.status === "Concluded"
+                      sess.status === "Concluded" || sess.status === "പൂർത്തിയായി"
                         ? "bg-slate-100 text-slate-600 border-slate-200"
                         : "bg-red-500/10 text-red-600 border-red-500/20"
                     }`}
@@ -134,7 +135,7 @@ export default function Sessions() {
                     {sess.status}
                   </span>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#C8A951]">
-                    {sess.sittingDays} Sittings
+                    {sess.sittingDays} {t("Sittings")}
                   </span>
                 </div>
 
@@ -158,16 +159,16 @@ export default function Sessions() {
               <div className="lg:col-span-2 space-y-4">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                   <FileText className="h-4 w-4 text-[#C8A951]" />
-                  <span>Major Bills Introduced / deliberated</span>
+                  <span>{t("Major Bills Introduced / deliberated")}</span>
                 </h4>
 
                 <div className="border border-slate-100 rounded-2xl overflow-hidden">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-100 text-[#002147] font-bold">
-                        <th className="p-4">Bill Name</th>
-                        <th className="p-4">Status</th>
-                        <th className="p-4 text-right">Date</th>
+                        <th className="p-4">{t("Bill Name")}</th>
+                        <th className="p-4">{t("Status")}</th>
+                        <th className="p-4 text-right">{t("Date")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 text-slate-600">
@@ -177,12 +178,12 @@ export default function Sessions() {
                           <td className="p-4">
                             <span
                               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                                bill.status === "Passed"
+                                bill.status === "Passed" || bill.status === "പാസാക്കി"
                                   ? "bg-green-500/10 text-green-600 border-green-500/20"
                                   : "bg-amber-500/10 text-amber-600 border-amber-500/20"
                               }`}
                             >
-                              {bill.status === "Passed" ? (
+                              {bill.status === "Passed" || bill.status === "പാസാക്കി" ? (
                                 <CheckCircle className="h-3 w-3" />
                               ) : (
                                 <Clock className="h-3 w-3" />

@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ministers } from "../data/mockData";
+import { useLanguage } from "../context/LanguageContext";
 import MinisterCard from "../components/cards/MinisterCard";
 import SectionTitle from "../components/ui/SectionTitle";
 import { Search, SlidersHorizontal, Users } from "lucide-react";
 
 export default function Ministers() {
+  const { ministers, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedParty, setSelectedParty] = useState("All");
 
@@ -47,13 +48,13 @@ export default function Ministers() {
           
           <div className="relative z-10 max-w-2xl">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-              Executive Cabinet
+              {t("Executive Cabinet")}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight uppercase mb-4">
-              Council of Ministers
+              {t("Council of Ministers")}
             </h1>
             <p className="text-sm md:text-base text-slate-300 font-light leading-relaxed">
-              The cabinet council of the state of Kerala. Comprising ministers overseeing major governmental departments, administrative developments, and state executive policies.
+              {t("The cabinet council of the state of Kerala. Comprising ministers overseeing major governmental departments, administrative developments, and state executive policies.")}
             </p>
           </div>
         </div>
@@ -66,7 +67,7 @@ export default function Ministers() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
             <input
               type="text"
-              placeholder="Search by name, portfolio, constituency..."
+              placeholder={t("Search by name, portfolio, constituency...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#C8A951] focus:bg-white transition-all text-slate-800"
@@ -77,7 +78,7 @@ export default function Ministers() {
           <div className="flex flex-wrap gap-2 w-full lg:w-auto items-center justify-start lg:justify-end">
             <span className="text-xs font-bold text-slate-400 uppercase mr-2 flex items-center gap-1.5">
               <SlidersHorizontal className="h-4.5 w-4.5" />
-              <span>Party:</span>
+              <span>{t("Party:")}</span>
             </span>
             {parties.map((party) => (
               <button
@@ -89,7 +90,7 @@ export default function Ministers() {
                     : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100 hover:text-slate-800"
                 }`}
               >
-                {party}
+                {t(party)}
               </button>
             ))}
           </div>
@@ -113,9 +114,9 @@ export default function Ministers() {
         ) : (
           <div className="text-center py-20 bg-white border border-slate-100 rounded-3xl p-8">
             <Users className="h-12 w-12 text-[#C8A951] mx-auto mb-4" />
-            <h3 className="font-display text-lg font-bold text-[#002147]">No Ministers Found</h3>
+            <h3 className="font-display text-lg font-bold text-[#002147]">{t("No Ministers Found")}</h3>
             <p className="text-sm text-slate-400 font-light mt-1">
-              Try adjusting your search criteria or changing filters.
+              {t("Try adjusting your search criteria or changing filters.")}
             </p>
           </div>
         )}

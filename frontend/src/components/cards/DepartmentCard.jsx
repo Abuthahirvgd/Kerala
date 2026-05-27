@@ -2,8 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import { ExternalLink, Mail, User } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function DepartmentCard({ dept }) {
+  const { t } = useLanguage();
+
   // Dynamically resolve icon from string
   const IconComponent = Icons[dept.iconName] || Icons.FileText;
 
@@ -35,7 +38,7 @@ export default function DepartmentCard({ dept }) {
         {/* Minister Tag */}
         <div className="flex items-center gap-2 border-t border-slate-100 pt-4 pb-2">
           <User className="h-4 w-4 text-[#C8A951]" />
-          <span className="text-xs text-slate-400 font-medium">Minister In-Charge:</span>
+          <span className="text-xs text-slate-400 font-medium">{t("Minister In-Charge:")}</span>
           <span className="text-xs text-[#002147] font-bold ml-auto">{dept.minister}</span>
         </div>
       </div>
@@ -47,7 +50,7 @@ export default function DepartmentCard({ dept }) {
           className="inline-flex items-center gap-1 text-slate-500 hover:text-[#C8A951] transition-colors"
         >
           <Mail className="h-4 w-4" />
-          <span>Contact</span>
+          <span>{t("Contact")}</span>
         </a>
         
         <a
@@ -56,7 +59,7 @@ export default function DepartmentCard({ dept }) {
           rel="noreferrer"
           className="inline-flex items-center gap-1 text-[#002147] hover:text-[#C8A951] transition-colors bg-slate-50 hover:bg-[#C8A951]/5 px-3 py-1.5 rounded-lg border border-slate-100"
         >
-          <span>Official Site</span>
+          <span>{t("Official Site")}</span>
           <ExternalLink className="h-3 w-3" />
         </a>
       </div>

@@ -6,8 +6,11 @@ import CMHighlight from "../components/home/CMHighlight";
 import AnnouncementSection from "../components/home/AnnouncementSection";
 import { Landmark, Users, Briefcase, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Home() {
+  const { t } = useLanguage();
+
   const pageVariants = {
     initial: { opacity: 0, y: 15 },
     animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
@@ -15,10 +18,10 @@ export default function Home() {
   };
 
   const portalShortcuts = [
-    { title: "Cabinet Council", description: "Council of Ministers and portfolios", path: "/ministers", icon: <Users className="h-6 w-6 text-[#C8A951]" /> },
-    { title: "Find Your MLA", description: "Search assembly members by constituency", path: "/mlas", icon: <Landmark className="h-6 w-6 text-[#C8A951]" /> },
-    { title: "Departments", description: "Explore state administrative sectors", path: "/departments", icon: <Briefcase className="h-6 w-6 text-[#C8A951]" /> },
-    { title: "Sessions & Bills", description: "Assembly schedules and bill reports", path: "/sessions", icon: <FileText className="h-6 w-6 text-[#C8A951]" /> }
+    { title: t("Cabinet Council"), description: t("Council of Ministers and portfolios"), path: "/ministers", icon: <Users className="h-6 w-6 text-[#C8A951]" /> },
+    { title: t("Find Your MLA"), description: t("Search assembly members by constituency"), path: "/mlas", icon: <Landmark className="h-6 w-6 text-[#C8A951]" /> },
+    { title: t("Departments"), description: t("Explore state administrative sectors"), path: "/departments", icon: <Briefcase className="h-6 w-6 text-[#C8A951]" /> },
+    { title: t("Sessions & Bills"), description: t("Assembly schedules and bill reports"), path: "/sessions", icon: <FileText className="h-6 w-6 text-[#C8A951]" /> }
   ];
 
   return (

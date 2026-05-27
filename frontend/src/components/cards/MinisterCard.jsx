@@ -1,8 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Award } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function MinisterCard({ minister }) {
+  const { t } = useLanguage();
+
   return (
     <motion.div
       variants={{
@@ -29,7 +32,7 @@ export default function MinisterCard({ minister }) {
         <div className="p-6">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#C8A951] uppercase mb-2">
             <Award className="h-3.5 w-3.5" />
-            <span>Hon'ble Minister</span>
+            <span>{t("Hon'ble Minister")}</span>
           </div>
           
           <h3 className="font-display text-lg font-bold text-[#002147] group-hover:text-[#C8A951] transition-colors leading-tight mb-2">
@@ -37,14 +40,14 @@ export default function MinisterCard({ minister }) {
           </h3>
 
           <p className="text-xs text-slate-500 font-medium mb-4">
-            Constituency: <span className="text-[#002147] font-semibold">{minister.constituency} ({minister.district})</span>
+            {t("Constituency")}: <span className="text-[#002147] font-semibold">{minister.constituency} ({minister.district})</span>
           </p>
 
           <hr className="border-slate-100 my-4" />
 
           {/* Portfolios */}
           <div className="space-y-1.5">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Portfolios</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">{t("Portfolios")}</span>
             <p className="text-sm text-slate-700 font-light line-clamp-3 leading-relaxed">
               {minister.portfolio}
             </p>
@@ -57,7 +60,7 @@ export default function MinisterCard({ minister }) {
         <a
           href={`tel:${minister.phone}`}
           className="flex items-center gap-1.5 hover:text-[#C8A951] transition-colors"
-          title="Call Minister"
+          title={t("Call Minister")}
         >
           <Phone className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#C8A951] transition-colors" />
           <span>{minister.phone}</span>
@@ -65,10 +68,10 @@ export default function MinisterCard({ minister }) {
         <a
           href={`mailto:${minister.email}`}
           className="flex items-center gap-1.5 hover:text-[#C8A951] transition-colors font-medium text-[#002147]"
-          title="Email Minister"
+          title={t("Email Minister")}
         >
           <Mail className="h-3.5 w-3.5 text-[#C8A951]" />
-          <span>Email</span>
+          <span>{t("Email")}</span>
         </a>
       </div>
     </motion.div>

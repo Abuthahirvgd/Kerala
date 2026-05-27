@@ -1,8 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { useLanguage } from "../context/LanguageContext";
 import { Landmark, Compass, Award, Calendar, ShieldAlert, History } from "lucide-react";
 
 export default function About() {
+  const { t } = useLanguage();
+
   const pageVariants = {
     initial: { opacity: 0 },
     animate: { opacity: 1, transition: { duration: 0.5 } },
@@ -10,11 +13,11 @@ export default function About() {
   };
 
   const timelineEvents = [
-    { year: "1888", title: "Travancore Legislative Council", description: "The first legislative council in a native state of India was established by the Maharaja of Travancore, marking the birth of institutional democracy in the region." },
-    { year: "1949", title: "Travancore-Cochin Integration", description: "Following independence, the states of Travancore and Cochin merged, leading to the creation of a unified legislative body." },
-    { year: "1956", title: "Formation of Kerala State", description: "The state of Kerala was officially carved out under the States Reorganisation Act, combining Malabar, Cochin, and Travancore." },
-    { year: "1957", title: "First Kerala Assembly Elections", description: "The first general elections to the Kerala Legislative Assembly were held, resulting in the formation of the first cabinet led by Shri. E. M. S. Namboodiripad." },
-    { year: "1998", title: "Inauguration of New Niyamasabha Complex", description: "The Hon'ble President of India inaugurated the majestic Niyamasabha Complex at Palayam, Thiruvananthapuram, housing the assembly in a state-of-the-art building." }
+    { year: "1888", title: t("Travancore Legislative Council"), description: t("The first legislative council in a native state of India was established by the Maharaja of Travancore, marking the birth of institutional democracy in the region.") },
+    { year: "1949", title: t("Travancore-Cochin Integration"), description: t("Following independence, the states of Travancore and Cochin merged, leading to the creation of a unified legislative body.") },
+    { year: "1956", title: t("Formation of Kerala State"), description: t("The state of Kerala was officially carved out under the States Reorganisation Act, combining Malabar, Cochin, and Travancore.") },
+    { year: "1957", title: t("First Kerala Assembly Elections"), description: t("The first general elections to the Kerala Legislative Assembly were held, resulting in the formation of the first cabinet led by Shri. E. M. S. Namboodiripad.") },
+    { year: "1998", title: t("Inauguration of New Niyamasabha Complex"), description: t("The Hon'ble President of India inaugurated the majestic Niyamasabha Complex at Palayam, Thiruvananthapuram, housing the assembly in a state-of-the-art building.") }
   ];
 
   return (
@@ -34,13 +37,13 @@ export default function About() {
           
           <div className="relative z-10 max-w-2xl">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-              Institutional Heritage
+              {t("Institutional Heritage")}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight uppercase mb-4">
-              About Niyamasabha
+              {t("About Niyamasabha")}
             </h1>
             <p className="text-sm md:text-base text-slate-300 font-light leading-relaxed">
-              Discover the history, architecture, and democratic structure of the Kerala Legislative Assembly, which has been at the forefront of social reform and policy innovation in India.
+              {t("Discover the history, architecture, and democratic structure of the Kerala Legislative Assembly, which has been at the forefront of social reform and policy innovation in India.")}
             </p>
           </div>
         </div>
@@ -50,27 +53,27 @@ export default function About() {
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C8A951]">
               <Landmark className="h-4 w-4" />
-              <span>Assembly Structure</span>
+              <span>{t("Assembly Structure")}</span>
             </div>
             
             <h2 className="font-display text-2xl md:text-3xl font-extrabold text-[#002147] uppercase tracking-wide">
-              The Democratic Architecture
+              {t("The Democratic Architecture")}
             </h2>
             
             <p className="text-sm text-slate-500 font-light leading-relaxed">
-              The Kerala Legislative Assembly consists of <strong>140 elected members</strong> representing constituencies across 14 districts. The house is led by the Hon'ble Speaker, who maintains impartiality during legislative processes. The assembly serves as the state's supreme legislative authority, responsible for enacting laws, passing budgets, and providing oversight of state administration.
+              {t("The Kerala Legislative Assembly consists of 140 elected members representing constituencies across 14 districts. The house is led by the Hon'ble Speaker, who maintains impartiality during legislative processes. The assembly serves as the state's supreme legislative authority, responsible for enacting laws, passing budgets, and providing oversight of state administration.")}
             </p>
 
             <div className="grid grid-cols-2 gap-6 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm text-slate-700">
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Seats</span>
+                <span className="text-xs font-bold text-slate-400 uppercase block mb-1">{t("Seats")}</span>
                 <span className="font-display text-2xl font-extrabold text-[#002147]">140</span>
-                <p className="text-[10px] text-slate-400 font-light mt-0.5">Elected from Constituencies</p>
+                <p className="text-[10px] text-slate-400 font-light mt-0.5">{t("Elected from Constituencies")}</p>
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-400 uppercase block mb-1">Assembly Cycle</span>
-                <span className="font-display text-2xl font-extrabold text-[#002147]">5 Years</span>
-                <p className="text-[10px] text-slate-400 font-light mt-0.5">Standard Term Duration</p>
+                <span className="text-xs font-bold text-slate-400 uppercase block mb-1">{t("Assembly Cycle")}</span>
+                <span className="font-display text-2xl font-extrabold text-[#002147]">{t("5 Years")}</span>
+                <p className="text-[10px] text-slate-400 font-light mt-0.5">{t("Standard Term Duration")}</p>
               </div>
             </div>
           </div>
@@ -84,13 +87,13 @@ export default function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#002147]/95 via-[#002147]/40 to-transparent p-8 flex flex-col justify-end text-white">
               <span className="text-[10px] text-[#C8A951] font-bold uppercase tracking-wider mb-1">
-                Palayam, Thiruvananthapuram
+                {t("Palayam, Thiruvananthapuram")}
               </span>
               <h3 className="font-display text-lg font-bold uppercase">
-                The Assembly Complex
+                {t("The Assembly Complex")}
               </h3>
               <p className="text-xs text-slate-300 font-light mt-2 leading-relaxed">
-                Combining traditional Kerala architecture featuring sloping roofs and visual gables with modern grand pillars and administrative halls.
+                {t("Combining traditional Kerala architecture featuring sloping roofs and visual gables with modern grand pillars and administrative halls.")}
               </p>
             </div>
           </div>
@@ -101,10 +104,10 @@ export default function About() {
           <div className="text-center mb-16">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3 flex justify-center items-center gap-1.5">
               <History className="h-4.5 w-4.5" />
-              <span>Chronological Line</span>
+              <span>{t("Chronological Line")}</span>
             </span>
             <h2 className="font-display text-2xl md:text-3xl font-extrabold text-[#002147] tracking-tight uppercase">
-              Historical Timeline
+              {t("Historical Timeline")}
             </h2>
             <div className="h-1 bg-[#C8A951] w-20 mx-auto mt-4 rounded-full" />
           </div>

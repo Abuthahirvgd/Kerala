@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { mlas } from "../data/mockData";
+import { useLanguage } from "../context/LanguageContext";
 import MLACard from "../components/cards/MLACard";
 import { Search, SlidersHorizontal, MapPin, Landmark, RefreshCw } from "lucide-react";
 
 export default function MLAs() {
+  const { mlas, t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("All");
   const [selectedParty, setSelectedParty] = useState("All");
@@ -55,13 +56,13 @@ export default function MLAs() {
           
           <div className="relative z-10 max-w-2xl">
             <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-              Legislative Representatives
+              {t("Legislative Representatives")}
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-black tracking-tight uppercase mb-4">
-              Members of Legislative Assembly
+              {t("Members of Legislative Assembly")}
             </h1>
             <p className="text-sm md:text-base text-slate-300 font-light leading-relaxed">
-              Explore the profile of elected MLAs representing the 140 constituencies across the 14 districts of Kerala in the 15th Legislative Assembly.
+              {t("Explore the profile of elected MLAs representing the 140 constituencies across the 14 districts of Kerala in the 15th Legislative Assembly.")}
             </p>
           </div>
         </div>
@@ -75,7 +76,7 @@ export default function MLAs() {
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search by member name or constituency..."
+                placeholder={t("Search by member name or constituency...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-[#C8A951] focus:bg-white transition-all text-slate-800"
@@ -85,14 +86,14 @@ export default function MLAs() {
             {/* Total Results Count & Clear Button */}
             <div className="flex items-center gap-4 justify-between sm:justify-start shrink-0">
               <span className="text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
-                Found <span className="font-bold text-[#002147]">{filteredMlas.length}</span> Members
+                {t("Found")} <span className="font-bold text-[#002147]">{filteredMlas.length}</span> {t("Members")}
               </span>
               <button
                 onClick={resetFilters}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#C8A951] transition-colors"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                <span>Reset Filters</span>
+                <span>{t("Reset Filters")}</span>
               </button>
             </div>
           </div>
@@ -103,7 +104,7 @@ export default function MLAs() {
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <MapPin className="h-3.5 w-3.5" />
-                <span>Select District</span>
+                <span>{t("Select District")}</span>
               </label>
               <select
                 value={selectedDistrict}
@@ -112,7 +113,7 @@ export default function MLAs() {
               >
                 {districts.map((dist) => (
                   <option key={dist} value={dist}>
-                    {dist === "All" ? "All Districts" : dist}
+                    {dist === "All" ? t("All Districts") : dist}
                   </option>
                 ))}
               </select>
@@ -122,7 +123,7 @@ export default function MLAs() {
             <div className="space-y-1.5">
               <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <Landmark className="h-3.5 w-3.5" />
-                <span>Select Party</span>
+                <span>{t("Select Party")}</span>
               </label>
               <select
                 value={selectedParty}
@@ -131,7 +132,7 @@ export default function MLAs() {
               >
                 {parties.map((pty) => (
                   <option key={pty} value={pty}>
-                    {pty === "All" ? "All Parties" : pty}
+                    {pty === "All" ? t("All Parties") : pty}
                   </option>
                 ))}
               </select>
@@ -157,9 +158,9 @@ export default function MLAs() {
         ) : (
           <div className="text-center py-20 bg-white border border-slate-100 rounded-3xl p-8">
             <Landmark className="h-12 w-12 text-[#C8A951] mx-auto mb-4" />
-            <h3 className="font-display text-lg font-bold text-[#002147]">No Members Found</h3>
+            <h3 className="font-display text-lg font-bold text-[#002147]">{t("No Members Found")}</h3>
             <p className="text-sm text-slate-400 font-light mt-1">
-              No MLAs match your current filter settings. Try adjusting or clearing search values.
+              {t("No MLAs match your current filter settings. Try adjusting or clearing search values.")}
             </p>
           </div>
         )}

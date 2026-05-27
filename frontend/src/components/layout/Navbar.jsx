@@ -2,10 +2,12 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Landmark, Compass, Award } from "lucide-react";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { language, setLanguage, t } = useLanguage();
   const location = useLocation();
 
   useEffect(() => {
@@ -26,12 +28,12 @@ export default function Navbar() {
   }, [location]);
 
   const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "Ministers", path: "/ministers" },
-    { name: "MLAs", path: "/mlas" },
-    { name: "Departments", path: "/departments" },
-    { name: "Sessions & Bills", path: "/sessions" },
-    { name: "About", path: "/about" },
+    { name: t("Home"), path: "/" },
+    { name: t("Ministers"), path: "/ministers" },
+    { name: t("MLAs"), path: "/mlas" },
+    { name: t("Departments"), path: "/departments" },
+    { name: t("Sessions & Bills"), path: "/sessions" },
+    { name: t("About"), path: "/about" },
   ];
 
   return (
@@ -51,10 +53,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className={`font-display text-lg font-bold tracking-wider uppercase leading-none transition-colors duration-300 ${scrolled ? "text-white" : "text-white sm:text-white"}`}>
-                Kerala Assembly
-              </span>
-              <span className="text-[10px] text-[#C8A951] font-semibold tracking-widest uppercase mt-0.5">
-                Niyamasabha
+                {t("Kerala Assembly")}
               </span>
             </div>
           </Link>
@@ -84,8 +83,8 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Action Button (e.g. Live Stream) */}
-          <div className="hidden md:flex items-center">
+          {/* Action Button & Language Switcher (Desktop) */}
+          <div className="hidden md:flex items-center gap-4">
             <Link
               to="/sessions"
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase bg-gradient-to-r from-[#C8A951] to-[#b0913b] text-[#002147] hover:scale-105 transition-all shadow-md hover:shadow-[#C8A951]/20 border border-[#C8A951]/30"
@@ -94,8 +93,36 @@ export default function Navbar() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
               </span>
-              Assembly Live
+              {t("Assembly Live")}
             </Link>
+
+            {/* Language switch button */}
+            <div className="relative flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
+              {[
+                { code: "en", label: "ENGLISH" },
+                { code: "ml", label: "മലയാളം" }
+              ].map((lang) => {
+                const isActive = language === lang.code;
+                return (
+                  <button
+                    key={lang.code}
+                    onClick={() => setLanguage(lang.code)}
+                    className={`relative z-10 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-colors duration-350 cursor-pointer ${
+                      isActive ? "text-[#002147]" : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    <span className="relative z-20">{lang.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeLanguageDesktop"
+                        className="absolute inset-0 bg-[#C8A951] rounded-full z-10"
+                        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -146,8 +173,41 @@ export default function Navbar() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
                   </span>
-                  Watch Assembly Live
+                  {t("Watch Assembly Live")}
                 </Link>
+              </div>
+
+              {/* Mobile Language Selector */}
+              <div className="pt-4 px-4 flex justify-between items-center border-t border-white/10 mt-4">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  Language / ഭാഷ:
+                </span>
+                <div className="relative flex items-center bg-white/5 border border-white/10 rounded-full p-0.5">
+                  {[
+                    { code: "en", label: "EN" },
+                    { code: "ml", label: "മലയാളം" }
+                  ].map((lang) => {
+                    const isActive = language === lang.code;
+                    return (
+                      <button
+                        key={lang.code}
+                        onClick={() => setLanguage(lang.code)}
+                        className={`relative z-10 px-3 py-1 rounded-full text-xs font-bold tracking-wide uppercase transition-colors duration-350 cursor-pointer ${
+                          isActive ? "text-[#002147]" : "text-slate-300 hover:text-white"
+                        }`}
+                      >
+                        <span className="relative z-20">{lang.label}</span>
+                        {isActive && (
+                          <motion.span
+                            layoutId="activeLanguageMobile"
+                            className="absolute inset-0 bg-[#C8A951] rounded-full z-10"
+                            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </motion.div>

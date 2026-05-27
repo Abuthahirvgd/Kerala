@@ -1,9 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { statistics } from "../../data/mockData";
+import { useLanguage } from "../../context/LanguageContext";
 import { Landmark, Users, Calendar, Award, CheckCircle } from "lucide-react";
 
 export default function StatisticsSection() {
+  const { statistics, t } = useLanguage();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -26,18 +28,16 @@ export default function StatisticsSection() {
 
   // Helper to map labels to suitable Lucide icons
   const getIcon = (label) => {
-    switch (label) {
-      case "Assembly Seats":
-        return <Landmark className="h-5 w-5 text-[#C8A951]" />;
-      case "Ruling Coalition":
-        return <Award className="h-5 w-5 text-[#C8A951]" />;
-      case "Opposition Coalition":
-        return <Users className="h-5 w-5 text-[#C8A951]" />;
-      case "Current Session":
-        return <Calendar className="h-5 w-5 text-[#C8A951]" />;
-      default:
-        return <CheckCircle className="h-5 w-5 text-[#C8A951]" />;
-    }
+    const isSeats = label === "Assembly Seats" || label === "നിയമസഭാ സീറ്റുകൾ";
+    const isRuling = label.includes("Ruling") || label.includes("ഭരണപക്ഷം") || label.includes("UDF");
+    const isOpposition = label.includes("Opposition") || label.includes("പ്രതിപക്ഷം") || label.includes("LDF");
+    const isSession = label.includes("Session") || label.includes("സമ്മേളനം");
+
+    if (isSeats) return <Landmark className="h-5 w-5 text-[#C8A951]" />;
+    if (isRuling) return <Award className="h-5 w-5 text-[#C8A951]" />;
+    if (isOpposition) return <Users className="h-5 w-5 text-[#C8A951]" />;
+    if (isSession) return <Calendar className="h-5 w-5 text-[#C8A951]" />;
+    return <CheckCircle className="h-5 w-5 text-[#C8A951]" />;
   };
 
   return (
@@ -47,10 +47,10 @@ export default function StatisticsSection() {
         {/* Header */}
         <div className="text-center mb-16">
           <span className="text-xs font-bold tracking-widest text-[#C8A951] uppercase block mb-3">
-            Demographic Metrics
+            {t("Demographic Metrics")}
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-extrabold text-[#002147] tracking-tight">
-            Niyamasabha in Numbers
+            {t("Niyamasabha in Numbers")}
           </h2>
           <div className="h-1 bg-[#C8A951] w-24 mx-auto mt-4 rounded-full" />
         </div>
@@ -76,7 +76,7 @@ export default function StatisticsSection() {
                     {getIcon(stat.label)}
                   </div>
                   <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-                    Metrics
+                    {t("Demographic Metrics")}
                   </span>
                 </div>
                 
