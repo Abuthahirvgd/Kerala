@@ -21,6 +21,9 @@ export default function MLACard({ mla }) {
       case "IUML":
       case "ഐ.യു.എം.എൽ":
         return "bg-green-600/10 text-green-700 border-green-600/20";
+      case "BJP":
+      case "ബിജെപി":
+        return "bg-orange-500/10 text-orange-600 border-orange-500/20";
       case "KC(M)":
       case "കേരള കോൺഗ്രസ് (എം)":
         return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";

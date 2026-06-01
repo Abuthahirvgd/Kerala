@@ -30,7 +30,7 @@ export default function Navbar() {
   const navLinks = [
     { name: t("Home"), path: "/" },
     { name: t("Ministers"), path: "/ministers" },
-    { name: t("MLAs"), path: "/mlas" },
+    { name: t("MLA's"), path: "/mlas" },
     { name: t("Departments"), path: "/departments" },
     { name: t("Sessions & Bills"), path: "/sessions" },
     { name: t("About"), path: "/about" },
