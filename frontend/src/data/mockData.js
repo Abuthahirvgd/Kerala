@@ -26,7 +26,7 @@ export const governmentInfo = {
   speaker: {
     name: "Shri. Thiruvanchoor Radhakrishnan",
     title: "Hon'ble Speaker of the Legislative Assembly",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=500",
+    image: "/speaker.png",
     quote: "The legislative chamber is a sanctuary for public deliberation. It is my duty to preserve the dignity of the house and ensure that the voices of all citizens are heard through productive legislative debate.",
     bio: "Shri. Thiruvanchoor Radhakrishnan is the Speaker of the 16th Kerala Legislative Assembly. A veteran leader representing the Kottayam constituency, he has previously served as the State Minister for Home, Forest, and Vigilance.",
     constituency: "Kottayam (Kottayam)",
